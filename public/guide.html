@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E7C66">
+  <meta name="description" content="إرشادات نينجا للعملاء والكباتن: الطلب، التتبع، الأمان، ومستندات الكابتن.">
+  <title>الإرشادات والأمان — نينجا</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <style>
+    .guide-hero { background:linear-gradient(135deg,var(--brand),var(--brand-dark)); color:#fff; border-radius:28px; padding:clamp(2rem,5vw,4rem); overflow:hidden; position:relative; }
+    .guide-hero::after { content:'✦'; position:absolute; font-size:16rem; line-height:1; opacity:.08; inset-inline-end:4%; top:-30%; }
+    .guide-hero h1,.guide-hero p { color:#fff; position:relative; z-index:1; }
+    .guide-tabs { display:flex; gap:.5rem; background:var(--surface-2); padding:.4rem; border-radius:16px; width:max-content; max-width:100%; }
+    .guide-tabs button { border:0; background:transparent; color:var(--muted); border-radius:12px; padding:.7rem 1rem; font-weight:800; }
+    .guide-tabs button.active { background:var(--surface); color:var(--brand); box-shadow:var(--shadow-sm); }
+    .guide-section { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:1.4rem; height:100%; }
+    .guide-section h2 { font-size:1.1rem; }
+    .guide-step { display:flex; gap:.8rem; padding:.8rem 0; border-bottom:1px dashed var(--line); }
+    .guide-step:last-child { border-bottom:0; }
+    .guide-step .num { flex:0 0 32px; height:32px; display:grid; place-items:center; border-radius:10px; background:var(--brand-light); color:var(--brand); font-weight:900; }
+    .guide-check { display:flex; align-items:flex-start; gap:.65rem; padding:.65rem 0; color:var(--ink-2); font-size:.9rem; }
+    .guide-check input { accent-color:var(--brand); margin-top:.35rem; }
+    .guide-check.done { text-decoration:line-through; color:var(--muted); }
+    .doc-pill { display:flex; align-items:center; gap:.65rem; padding:.7rem; background:var(--surface-2); border-radius:14px; color:var(--ink-2); font-size:.88rem; }
+    .doc-pill i { color:var(--brand); font-size:1.1rem; }
+    .guide-faq details { border-bottom:1px solid var(--line); padding:.75rem 0; }
+    .guide-faq summary { cursor:pointer; font-weight:800; color:var(--ink-2); }
+    .guide-faq p { margin:.55rem 0 0; font-size:.88rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container"><nav class="navbar p-0 w-100">
+      <a class="brand me-auto" href="/"><img src="/assets/img/logo.svg" alt="نينجا"><span>نينجا<small>NINJA</small></span></a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" data-theme-toggle aria-label="الوضع الليلي"><i class="bi bi-moon-stars-fill"></i></button>
+        <a class="btn btn-brand btn-sm" href="/app.html#/new">اطلب الآن</a>
+      </div>
+    </nav></div>
+  </header>
+  <main class="container" style="padding-top:calc(var(--nav-h) + 2rem);padding-bottom:4rem">
+    <section class="guide-hero mb-4">
+      <span class="chip" style="background:#ffffff22;color:#fff;border-color:#ffffff33"><i class="bi bi-shield-check"></i> مركز المساعدة والأمان</span>
+      <h1 class="mt-3 mb-2">كل اللي محتاج تعرفه عن نينجا</h1>
+      <p class="mb-0">خطوات الطلب، التتبع، الأمان، وتعليمات الكابتن في مكان واحد.</p>
+    </section>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h2 class="h4 mb-1">اختار دليل الاستخدام</h2>
+        <p class="mb-0 fs-13">المحتوى محفوظ على جهازك كقائمة متابعة بسيطة.</p>
+      </div>
+      <div class="guide-tabs" role="tablist">
+        <button class="active" data-guide-tab="customer"><i class="bi bi-person me-1"></i> دليل العميل</button>
+        <button data-guide-tab="captain"><i class="bi bi-scooter me-1"></i> دليل الكابتن</button>
+      </div>
+    </div>
+
+    <section data-guide-panel="customer">
+      <div class="row g-3">
+        <div class="col-lg-7"><div class="guide-section">
+          <h2><i class="bi bi-signpost-split text-brand me-1"></i> كيف تطلب رحلة؟</h2>
+          <div class="guide-step"><span class="num">١</span><div><b>اختار الخدمة</b><p class="mb-0 fs-13">توصيل أفراد، طلبات خاصة، أو شحنات صغيرة.</p></div></div>
+          <div class="guide-step"><span class="num">٢</span><div><b>حدد الاستلام والتسليم</b><p class="mb-0 fs-13">اكتب العنوانين أو حدد النقطتين على الخريطة.</p></div></div>
+          <div class="guide-step"><span class="num">٣</span><div><b>راجع السعر والدفع</b><p class="mb-0 fs-13">السعر يظهر قبل التأكيد، والدفع كاش أو تحويل.</p></div></div>
+          <div class="guide-step"><span class="num">٤</span><div><b>تابع وتواصل</b><p class="mb-0 fs-13">بعد قبول الكابتن يظهر موقعه وتتوفر المحادثة والاتصال.</p></div></div>
+        </div></div>
+        <div class="col-lg-5"><div class="guide-section">
+          <h2><i class="bi bi-check2-square text-brand me-1"></i> قائمة العميل</h2>
+          <div data-checklist="customer">
+            <label class="guide-check"><input type="checkbox"> كتبت وصفًا واضحًا للطلب</label>
+            <label class="guide-check"><input type="checkbox"> تأكدت من عنوان الاستلام والتسليم</label>
+            <label class="guide-check"><input type="checkbox"> راجعت السعر وطريقة الدفع</label>
+            <label class="guide-check"><input type="checkbox"> لن أشارك كود التسليم قبل الاستلام</label>
+          </div>
+        </div></div>
+        <div class="col-12"><div class="guide-section">
+          <h2><i class="bi bi-shield-check text-brand me-1"></i> نصائح الأمان</h2>
+          <div class="row g-2 fs-13">
+            <div class="col-md-3"><div class="doc-pill"><i class="bi bi-person-badge"></i> تأكد من اسم الكابتن</div></div>
+            <div class="col-md-3"><div class="doc-pill"><i class="bi bi-chat-dots"></i> استخدم شات الطلب</div></div>
+            <div class="col-md-3"><div class="doc-pill"><i class="bi bi-key"></i> لا تشارك كود التسليم مبكرًا</div></div>
+            <div class="col-md-3"><div class="doc-pill"><i class="bi bi-headset"></i> تواصل مع الدعم عند المشكلة</div></div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section data-guide-panel="captain" hidden>
+      <div class="row g-3">
+        <div class="col-lg-7"><div class="guide-section">
+          <h2><i class="bi bi-route text-brand me-1"></i> بروتوكول الرحلة</h2>
+          <div class="guide-step"><span class="num">١</span><div><b>فعّل «متاح الآن»</b><p class="mb-0 fs-13">استقبل الطلبات فقط عندما تكون جاهزًا وآمنًا للقيادة.</p></div></div>
+          <div class="guide-step"><span class="num">٢</span><div><b>راجع التفاصيل قبل القبول</b><p class="mb-0 fs-13">العنوان، نوع الخدمة، الوصف، المسافة وطريقة الدفع.</p></div></div>
+          <div class="guide-step"><span class="num">٣</span><div><b>حدّث حالة الرحلة</b><p class="mb-0 fs-13">وصلت، بدأت الرحلة، ثم مكتملة بعد التسليم الفعلي.</p></div></div>
+          <div class="guide-step"><span class="num">٤</span><div><b>حافظ على التواصل</b><p class="mb-0 fs-13">استخدم الشات والاتصال داخل الطلب، ولا تشارك بيانات العميل.</p></div></div>
+        </div></div>
+        <div class="col-lg-5"><div class="guide-section">
+          <h2><i class="bi bi-file-earmark-check text-brand me-1"></i> مستندات التوثيق</h2>
+          <div class="d-grid gap-2">
+            <div class="doc-pill"><i class="bi bi-person-vcard"></i> بطاقة شخصية سارية</div>
+            <div class="doc-pill"><i class="bi bi-file-earmark-text"></i> صحيفة الحالة الجنائية</div>
+            <div class="doc-pill"><i class="bi bi-card-text"></i> رخصة القيادة</div>
+            <div class="doc-pill"><i class="bi bi-scooter"></i> بيانات ورخصة المركبة</div>
+            <div class="doc-pill"><i class="bi bi-camera"></i> صورة واضحة للمركبة</div>
+          </div>
+        </div></div>
+        <div class="col-12"><div class="guide-section">
+          <h2><i class="bi bi-check2-square text-brand me-1"></i> قائمة الكابتن</h2>
+          <div class="row" data-checklist="captain">
+            <label class="guide-check col-md-6"><input type="checkbox"> المركبة جاهزة وآمنة</label>
+            <label class="guide-check col-md-6"><input type="checkbox"> الهاتف والإنترنت يعملان</label>
+            <label class="guide-check col-md-6"><input type="checkbox"> بيانات المركبة مطابقة للحساب</label>
+            <label class="guide-check col-md-6"><input type="checkbox"> لن أؤكد التسليم قبل تسليم الطلب</label>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-faq mt-3">
+      <h2><i class="bi bi-patch-question text-brand me-1"></i> أسئلة سريعة</h2>
+      <details><summary>متى يظهر موقع الكابتن؟</summary><p>بعد قبول الطلب من الكابتن يبدأ التتبع المباشر أثناء الرحلة النشطة.</p></details>
+      <details><summary>ماذا أفعل إذا لم أجد كابتنًا؟</summary><p>اترك الطلب مفتوحًا قليلًا، أو تواصل مع الدعم من داخل التطبيق.</p></details>
+      <details><summary>كيف تتم محاسبة الكابتن؟</summary><p>تظهر للكابتن أرباحه الصافية، وتتم التسويات من لوحة الإدارة حسب الفترة والطريقة.</p></details>
+    </section>
+  </main>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script>
+    DLV.ready(function () {
+      DLV.initTheme();
+      DLV.initInteractions();
+      document.querySelectorAll('[data-guide-tab]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var key = button.dataset.guideTab;
+          document.querySelectorAll('[data-guide-tab]').forEach(function (b) { b.classList.toggle('active', b === button); });
+          document.querySelectorAll('[data-guide-panel]').forEach(function (p) { p.hidden = p.dataset.guidePanel !== key; });
+        });
+      });
+      document.querySelectorAll('[data-checklist]').forEach(function (list) {
+        var key = 'ninja_guide_' + list.dataset.checklist;
+        var saved = JSON.parse(localStorage.getItem(key) || '[]');
+        list.querySelectorAll('input').forEach(function (input, index) {
+          input.checked = !!saved[index];
+          input.closest('label').classList.toggle('done', input.checked);
+          input.addEventListener('change', function () {
+            var values = Array.from(list.querySelectorAll('input')).map(function (item) { return item.checked; });
+            localStorage.setItem(key, JSON.stringify(values));
+            input.closest('label').classList.toggle('done', input.checked);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

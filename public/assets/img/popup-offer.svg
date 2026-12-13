@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="o1" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E7C66"/>
+      <stop offset="1" stop-color="#083E35"/>
+    </linearGradient>
+    <linearGradient id="o2" x1="300" y1="110" x2="430" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7B84B"/>
+      <stop offset="1" stop-color="#EA9312"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" rx="26" fill="url(#o1)"/>
+  <circle cx="520" cy="50" r="150" fill="#fff" opacity=".05"/>
+  <circle cx="80" cy="330" r="120" fill="#fff" opacity=".04"/>
+  <g opacity=".9">
+    <path d="M120 84l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16z" fill="#F5A524"/>
+    <path d="M476 246l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z" fill="#2FC3A2"/>
+    <circle cx="486" cy="92" r="7" fill="#2FC3A2"/>
+    <circle cx="140" cy="268" r="5" fill="#F5A524"/>
+    <rect x="200" y="60" width="8" height="8" rx="2" fill="#fff" opacity=".5" transform="rotate(20 204 64)"/>
+    <rect x="420" y="130" width="7" height="7" rx="2" fill="#fff" opacity=".4" transform="rotate(-15 423 133)"/>
+  </g>
+  <g transform="translate(230 100)">
+    <rect x="10" y="70" width="130" height="150" rx="12" fill="url(#o2)"/>
+    <rect x="10" y="122" width="130" height="22" fill="#fff" opacity=".55"/>
+    <rect x="62" y="70" width="26" height="150" fill="#fff" opacity=".35"/>
+    <path d="M10 70L72 28l68 42" stroke="#C57C0C" stroke-width="5" stroke-linejoin="round" fill="none" opacity=".5"/>
+    <path d="M32 70l40-25 40 25" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="none" opacity=".6"/>
+    <circle cx="75" cy="146" r="34" fill="#0E7C66"/>
+    <path d="M58 148c4-12 7-12 11 0 5 12 8 12 12 0 3-9 6-9 9 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+  <g transform="translate(120 150)">
+    <rect width="94" height="42" rx="21" fill="#fff"/>
+    <circle cx="24" cy="21" r="12" fill="#FDF1D8"/>
+    <path d="M24 13l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.9-5.3 2.9 1-6-4.3-4.2 6-.9L24 13z" fill="#F5A524"/>
+    <rect x="42" y="14" width="40" height="6" rx="3" fill="#0F2C26" opacity=".8"/>
+    <rect x="42" y="25" width="26" height="5" rx="2.5" fill="#C9DED7"/>
+  </g>
+  <g transform="translate(430 200)">
+    <rect width="88" height="40" rx="20" fill="#fff" opacity=".95"/>
+    <path d="M22 20l6 6 12-14" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="14" width="26" height="5" rx="2.5" fill="#0F2C26" opacity=".7"/>
+    <rect x="48" y="24" width="18" height="4" rx="2" fill="#C9DED7"/>
+  </g>
+</svg>

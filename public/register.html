@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E7C66">
+  <title>إنشاء حساب — نينجا</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-visual">
+      <a class="brand mb-5" href="/" style="color:#fff">
+        <img src="/assets/img/logo.svg" alt="" style="background:#fff1">
+        <span><span data-site-name>نينجا</span><small style="color:#ffffff8c">NINJA</small></span>
+      </a>
+      <span class="auth-badge mb-3"><i class="bi bi-stars"></i> انطلاق الخدمة في برمبال القديمة والرياض</span>
+      <h2>انضم لعيلة نينجا<br>واطلب أول رحلة بسهولة</h2>
+      <p>سجّل كعميل عشان تطلب توصيل، أو ككابتن وتبدأ تكسب من أول يوم. كل حاجة واضحة وآمنة.</p>
+      <div class="d-flex flex-column gap-2 mt-4" style="max-width:340px">
+        <div class="d-flex align-items-center gap-2 text-white-50 fs-13"><i class="bi bi-check-circle-fill text-accent"></i> تسجيل سريع في أقل من دقيقة</div>
+        <div class="d-flex align-items-center gap-2 text-white-50 fs-13"><i class="bi bi-check-circle-fill text-accent"></i> حاليًا موتوسيكل فقط — والتوسع قريب</div>
+        <div class="d-flex align-items-center gap-2 text-white-50 fs-13"><i class="bi bi-check-circle-fill text-accent"></i> أرباح الكابتن صافي بدون خصومات مخفية</div>
+      </div>
+      <img src="/assets/img/auth.svg" class="visual-img" alt="">
+    </div>
+
+    <div class="auth-form-wrap position-relative">
+      <a href="/" class="back-home text-muted-2"><i class="bi bi-arrow-right me-1"></i> الرئيسية</a>
+      <button class="theme-toggle position-absolute" style="top:1.1rem;inset-inline-end:1.4rem" data-theme-toggle aria-label="الوضع الليلي"><i class="bi bi-moon-stars-fill"></i></button>
+      <div class="auth-form">
+        <div class="text-center mb-3">
+          <h1 class="mb-1">إنشاء حساب جديد</h1>
+          <p class="mb-0 fs-13">اختار نوع الحساب وابدأ دلوقتي</p>
+        </div>
+
+        <div class="role-tabs mb-4" role="tablist">
+          <button type="button" class="role-tab active" data-role="customer"><i class="bi bi-bag-heart me-1"></i> عميل — أطلب توصيل</button>
+          <button type="button" class="role-tab" data-role="captain"><i class="bi bi-scooter me-1"></i> كابتن — أوصل واكسب</button>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <input type="hidden" name="role" value="customer">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">الاسم بالكامل</label>
+              <div class="input-icon"><i class="bi bi-person"></i>
+                <input class="form-control" name="name" required minlength="3" placeholder="مثال: أحمد محمد" autocomplete="name">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">رقم الهاتف</label>
+              <div class="input-icon"><i class="bi bi-phone"></i>
+                <input class="form-control" name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" autocomplete="tel">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">البريد الإلكتروني <small class="text-muted-2">(اختياري)</small></label>
+              <div class="input-icon"><i class="bi bi-envelope"></i>
+                <input class="form-control" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">كلمة المرور</label>
+              <div class="input-icon"><i class="bi bi-lock"></i>
+                <input class="form-control" name="password" type="password" required minlength="6" placeholder="6 أحرف على الأقل" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">تأكيد كلمة المرور</label>
+              <div class="input-icon"><i class="bi bi-lock-fill"></i>
+                <input class="form-control" name="password2" type="password" required minlength="6" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">العنوان / المنطقة</label>
+              <div class="input-icon"><i class="bi bi-geo-alt"></i>
+                <input class="form-control" name="address" placeholder="مثال: برمبال القديمة — بجوار المسجد الكبير">
+              </div>
+            </div>
+
+            <div class="col-12 d-none" data-captain-fields>
+              <div class="divider my-1"></div>
+              <h6 class="mt-3 mb-1"><i class="bi bi-scooter text-brand me-1"></i> بيانات المركبة</h6>
+              <p class="help-text mb-3">الخدمة متاحة حاليًا بالموتوسيكل فقط. هيراجع فريقنا البيانات لتفعيل حسابك.</p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">نوع المركبة</label>
+                  <select class="form-select" name="vehicle_type" data-vehicle-select>
+                    <option value="motorcycle">موتوسيكل</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">رقم اللوحة</label>
+                  <input class="form-control" name="plate_number" placeholder="مثال: 1234 أ ب ج">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">طراز المركبة</label>
+                  <input class="form-control" name="vehicle_model" placeholder="مثال: Honda CD 70">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">لون المركبة</label>
+                  <input class="form-control" name="vehicle_color" placeholder="مثال: أحمر">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">رقم الرخصة <small class="text-muted-2">(اختياري)</small></label>
+                  <input class="form-control" name="license_number" placeholder="رقم رخصة القيادة">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">نبذة عنك <small class="text-muted-2">(اختياري)</small></label>
+                  <textarea class="form-control" name="bio" rows="2" placeholder="اكتب خبرتك في التوصيل أو أي معلومات تفيد"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label fs-13" for="terms">أوافق على <a href="/#terms" target="_blank">الشروط والأحكام</a> و<a href="/#privacy" target="_blank">سياسة الخصوصية</a></label>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-brand w-100 btn-lg" type="submit"><i class="bi bi-person-plus me-1"></i> إنشاء الحساب</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="text-center mt-3 fs-13">
+          <span>عندك حساب بالفعل؟</span>
+          <a href="/login.html" class="fw-bold">تسجيل الدخول</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

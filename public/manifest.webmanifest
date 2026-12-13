@@ -1,0 +1,60 @@
+{
+  "id": "/app.html",
+  "name": "نينجا — توصيل سريع برمبال القديمة والرياض",
+  "short_name": "نينجا",
+  "description": "تطبيق توصيل سريع وآمن: أفراد، طلبات، وشحنات صغيرة على موتوسيكل، مع تتبع مباشر على الخريطة ودفع كاش أو تحويل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0B1512",
+  "theme_color": "#0E7C66",
+  "categories": ["shopping", "travel", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "طلب توصيل جديد",
+      "short_name": "طلب جديد",
+      "description": "ابدأ طلب توصيل الآن",
+      "url": "/app.html#/new",
+      "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تطبيق الكابتن",
+      "short_name": "الكابتن",
+      "description": "استقبل الطلبات وأدر أرباحك",
+      "url": "/captain.html",
+      "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "لوحة التحكم",
+      "short_name": "الإدارة",
+      "description": "إدارة المنصة والطلبات",
+      "url": "/admin.html",
+      "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

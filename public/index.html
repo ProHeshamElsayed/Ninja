@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E7C66">
+  <meta name="description" content="نينجا — تطبيق توصيل سريع وآمن لخدمة برمبال القديمة والرياض. توصيل أفراد، طلبات، وشحنات صغيرة على موتوسيكل، مع تتبع مباشر على الخريطة.">
+  <title>نينجا — توصيل سريع برمبال القديمة والرياض</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <!-- ============================ Header ============================ -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg p-0 w-100">
+        <a class="brand me-auto" href="/">
+          <img src="/assets/img/logo.svg" alt="نينجا">
+          <span><span data-site-name>نينجا</span><small>NINJA</small></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="القائمة">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="#services">خدماتنا</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how">إزاي بيشتغل</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">الأسعار</a></li>
+            <li class="nav-item"><a class="nav-link" href="#captains">الكباتن</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews">آراء العملاء</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">أسئلة شائعة</a></li>
+            <li class="nav-item"><a class="nav-link" href="/guide.html">الإرشادات</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+          </ul>
+          <div class="header-actions ms-lg-3">
+            <button class="theme-toggle" data-theme-toggle aria-label="تبديل الوضع الليلي"><i class="bi bi-moon-stars-fill"></i></button>
+            <div data-auth-area class="d-flex gap-2">
+              <a href="/login.html" class="btn btn-ghost btn-sm d-none d-sm-inline-flex">دخول</a>
+              <a href="/register.html" class="btn btn-brand btn-sm">انضم إلينا</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================ Hero ============================ -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-badge reveal mb-3">
+            <span class="pulse-dot" style="color:var(--success)"></span>
+            <span><b data-online-count>—</b> كابتن متاح الآن — خدمة <span data-hours>24 ساعة</span></span>
+          </div>
+          <h1 class="reveal reveal-delay-1 mb-3">توصيل سريع وآمن<br><span class="text-gradient">من باب بيتك لباب البيت</span></h1>
+          <p class="lead reveal reveal-delay-2">
+            أفراد، طلبات من المطاعم والصيدليات والأسواق، وشحنات صغيرة — كل ده على موتوسيكل.
+            كباتن معتمدين، أسعار واضحة، وتتبع لحظة بلحظة على الخريطة في
+            <b data-default-city>برمبال القديمة والرياض</b>.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-4 reveal reveal-delay-3">
+            <a href="/app.html#/new" class="btn btn-brand btn-lg" data-cta-order>اطلب رحلتك الآن <i class="bi bi-arrow-left ms-1"></i></a>
+            <a href="/register.html?role=captain" class="btn btn-ghost btn-lg"><i class="bi bi-scooter ms-1"></i> انضم ككابتن</a>
+          </div>
+          <div class="hero-stats reveal reveal-delay-3">
+            <div class="hero-stat"><strong><span data-count data-stat="completed">0</span>+</strong><span>رحلة تم توصيلها</span></div>
+            <div class="hero-stat"><strong><span data-count data-stat="customers">0</span></strong><span>عميل يثق بنا</span></div>
+            <div class="hero-stat"><strong><span data-count data-stat="rating">0</span> ★</strong><span>متوسط التقييم</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-illustration position-relative">
+            <div class="hero-orb" style="width:340px;height:340px;inset-inline-end:-30px;top:-30px"></div>
+            <div class="hero-orb" style="width:200px;height:200px;inset-inline-start:0;bottom:20px;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%)"></div>
+            <img src="/assets/img/hero.svg" alt="كابتن نينجا على الموتوسيكل" class="position-relative">
+            <div class="floating f1">
+              <div class="ico"><i class="bi bi-check2-circle"></i></div>
+              <div>تم قبول طلبك<small>الكابتن أحمد في الطريق إليك</small></div>
+            </div>
+            <div class="floating f2">
+              <div class="ico" style="background:var(--accent-light);color:var(--accent-dark)"><i class="bi bi-lightning-charge-fill"></i></div>
+              <div>توصيل خلال 20 دقيقة<small>في متوسط الرحلات داخل المنطقة</small></div>
+            </div>
+            <div class="floating f3">
+              <div class="ico"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>تتبع مباشر<small>شوف الكابتن على الخريطة</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Services ============================ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i class="bi bi-grid-1x2-fill"></i> خدماتنا</span>
+        <h2>كل اللي محتاج يتحرك... بنوصّله</h2>
+        <p data-services-text>اختار الخدمة، حدّد من فين لفين، وسيب الباقي علينا.</p>
+      </div>
+      <div class="row g-4" data-services-grid>
+        <div class="col-md-6 col-lg-4"><div class="service-card skeleton" style="height:280px"></div></div>
+        <div class="col-md-6 col-lg-4"><div class="service-card skeleton" style="height:280px"></div></div>
+        <div class="col-md-6 col-lg-4"><div class="service-card skeleton" style="height:280px"></div></div>
+      </div>
+      <div class="text-center mt-4 reveal">
+        <a href="/app.html#/new" class="btn btn-soft">جرّب الخدمة دلوقتي <i class="bi bi-arrow-left"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Banners ============================ -->
+  <section class="section-sm" id="offers">
+    <div class="container">
+      <div class="banner-slider reveal" data-banners>
+        <div class="banner-track" data-banner-track>
+          <div class="banner-slide">
+            <img class="banner-bg" src="/assets/img/banner-fast.svg" alt="">
+            <div class="banner-body">
+              <span class="chip" style="background:rgba(255,255,255,.14);color:#fff"><i class="bi bi-stars"></i> عرض خاص</span>
+              <h3 class="mt-3">أول رحلة توصيل؟</h3>
+              <p>اطلب دلوقتي واستمتع بتجربة سريعة وآمنة مع كباتننا المعتمدين.</p>
+              <a href="/app.html#/new" class="btn btn-accent">اطلب الآن</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ How it works ============================ -->
+  <section class="section" id="how" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="section-head text-lg-start mx-0 reveal" style="max-width:520px">
+            <span class="eyebrow"><i class="bi bi-signpost-split-fill"></i> خطوات بسيطة</span>
+            <h2>من الطلب للتوصيل في 4 خطوات</h2>
+            <p>مش محتاج تتصل ولا تتفق على سعر. كل حاجة واضحة من أول ثانية.</p>
+          </div>
+          <div class="steps reveal">
+            <div class="step-item"><div class="step-num">1</div><div><h4>اختار الخدمة والمركبة</h4><p>توصيل أفراد، طلبات، أو شحنة صغيرة — حاليًا الخدمة بالموتوسيكل.</p></div></div>
+            <div class="step-item"><div class="step-num">2</div><div><h4>حدّد مكان الاستلام والتسليم</h4><p>اكتب العنوان أو اختار النقطة على الخريطة، وشوف السعر قبل ما تأكد.</p></div></div>
+            <div class="step-item"><div class="step-num">3</div><div><h4>كابتن قريب يقبل الطلب</h4><p>هيظهرلك بيانات الكابتن، تقدر تتابعه على الخريطة وتتواصل معاه.</p></div></div>
+            <div class="step-item"><div class="step-num">4</div><div><h4>استلم وقيّم التجربة</h4><p>ادفع بالطريقة اللي تناسبك، وقيّم الكابتن بعد التوصيل.</p></div></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="step-card reveal">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div><h5 class="mb-0">تتبع مباشر للرحلة</h5><small class="text-muted-2">شوف الكابتن بيتحرك لحظة بلحظة</small></div>
+              <span class="chip success"><span class="dot"></span> مباشر</span>
+            </div>
+            <div class="map-panel"><div class="map" id="landingMap"></div></div>
+            <div class="d-flex align-items-center justify-content-between mt-3 flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="status-pill status-in_progress"><i class="bi bi-scooter"></i> جاري التوصيل</span>
+                <span class="text-muted-2 fs-13" data-online-count>— كابتن متاح</span>
+              </div>
+              <a href="/app.html" class="btn btn-soft btn-sm">جرّب التتبع</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Pricing ============================ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i class="bi bi-cash-coin"></i> أسعار واضحة</span>
+        <h2>تعرف السعر قبل ما تطلب</h2>
+        <p>السعر بيتحسب حسب نوع الخدمة والمسافة. مفيش مفاجآت ومفيش رسوم مخفية.</p>
+      </div>
+      <div class="row g-4 mb-4" data-vehicles-grid></div>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="price-table reveal">
+            <table class="table table-hover align-middle">
+              <thead><tr><th>الخدمة</th><th>سعر البداية</th><th>لكل كيلومتر</th><th>الحد الأدنى</th></tr></thead>
+              <tbody data-price-body></tbody>
+            </table>
+          </div>
+          <p class="help-text mt-2"><i class="bi bi-info-circle me-1"></i> الرحلات خارج منطقة الخدمة يتم تطبيق معامل إضافي يظهر تلقائيًا قبل تأكيد الطلب.</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="card-soft p-4 reveal h-100">
+            <h5 class="mb-3"><i class="bi bi-wallet2 text-brand me-1"></i> طرق الدفع المتاحة</h5>
+            <div class="d-flex flex-column gap-2" data-pay-methods>
+              <div class="pay-card"><div class="ico"><i class="bi bi-cash-stack"></i></div><div><strong>كاش عند الاستلام</strong><small>ادفع نقدًا للكابتن</small></div></div>
+              <div class="pay-card"><div class="ico"><i class="bi bi-phone"></i></div><div><strong>فودافون كاش</strong><small>تحويل على رقم فودافون كاش</small></div></div>
+              <div class="pay-card"><div class="ico"><i class="bi bi-lightning-charge"></i></div><div><strong>إنستاباي</strong><small>تحويل فوري</small></div></div>
+              <div class="pay-card"><div class="ico"><i class="bi bi-bank2"></i></div><div><strong>تحويل بنكي</strong><small>على الحساب البنكي</small></div></div>
+            </div>
+            <p class="help-text mt-3 mb-0" data-payment-note></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Captains & live ============================ -->
+  <section class="section" id="captains" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <div class="section-head text-lg-start mx-0 reveal">
+            <span class="eyebrow"><i class="bi bi-people-fill"></i> فريق الكباتن</span>
+            <h2>كباتن معتمدين وقريبين منك</h2>
+            <p>كل كابتن بيتم التحقق من بياناته ومركبته قبل التفعيل. اختار الأقرب والأعلى تقييمًا.</p>
+          </div>
+          <div class="d-flex flex-column gap-2" data-captains-list>
+            <div class="captain-mini skeleton" style="height:74px"></div>
+            <div class="captain-mini skeleton" style="height:74px"></div>
+          </div>
+          <div class="d-flex align-items-center gap-3 mt-4 reveal">
+            <div class="stat-card flex-grow-1"><div class="value" data-online-count>—</div><div class="label">كابتن متاح الآن</div></div>
+            <div class="stat-card flex-grow-1"><div class="value" data-rating>— ★</div><div class="label">متوسط تقييم الكباتن</div></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="map-panel reveal">
+            <div class="map map-lg" id="captainsMap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Reviews ============================ -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i class="bi bi-chat-quote-fill"></i> آراء العملاء</span>
+        <h2>تجارب حقيقية من جيرانك</h2>
+        <p>أكثر من <b data-stat="completed">0</b> رحلة تم توصيلها بنجاح.</p>
+      </div>
+      <div class="row g-4" data-reviews-grid></div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="section-head text-lg-start mx-0 reveal">
+            <span class="eyebrow"><i class="bi bi-question-circle-fill"></i> أسئلة شائعة</span>
+            <h2>عندك سؤال؟</h2>
+            <p>جمعنا أكتر الأسئلة اللي بتتكرر. لو لقيت سؤالك مش موجود، تواصل معنا مباشرة.</p>
+            <a href="#contact" class="btn btn-brand mt-2">تواصل مع الدعم</a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="accordion accordion-custom reveal" id="faqAccordion" data-faqs></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Contact ============================ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i class="bi bi-headset"></i> تواصل معنا</span>
+        <h2>إحنا معاك على مدار الساعة</h2>
+        <p>أي استفسار أو مشكلة، اكتب لنا وهنرد عليك في أقرب وقت.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="contact-card reveal h-100">
+            <div class="contact-item">
+              <div class="ico"><i class="bi bi-telephone-fill"></i></div>
+              <div><strong>اتصل بنا</strong><a href="#" data-contact-phone>—</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="ico" style="background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success)"><i class="bi bi-whatsapp"></i></div>
+              <div><strong>واتساب</strong><a href="#" data-contact-wa target="_blank" rel="noopener">—</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="ico"><i class="bi bi-envelope-fill"></i></div>
+              <div><strong>البريد الإلكتروني</strong><a href="#" data-contact-email>—</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="ico"><i class="bi bi-geo-alt-fill"></i></div>
+              <div><strong>العنوان</strong><span data-contact-address>—</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="ico"><i class="bi bi-clock-fill"></i></div>
+              <div><strong>مواعيد العمل</strong><span data-contact-hours>—</span></div>
+            </div>
+            <div class="social-links mt-3">
+              <a href="#" data-social="facebook" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="bi bi-facebook"></i></a>
+              <a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="إنستجرام"><i class="bi bi-instagram"></i></a>
+              <a href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="تيك توك"><i class="bi bi-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="contact-card reveal">
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">الاسم</label>
+                  <input class="form-control" name="name" required minlength="2" placeholder="اسمك بالكامل">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">رقم الهاتف</label>
+                  <input class="form-control" name="phone" inputmode="tel" placeholder="01xxxxxxxxx">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">البريد الإلكتروني <small class="text-muted-2">(اختياري)</small></label>
+                  <input class="form-control" name="email" type="email" placeholder="you@example.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">الموضوع</label>
+                  <input class="form-control" name="subject" placeholder="موضوع الرسالة">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">رسالتك</label>
+                  <textarea class="form-control" name="body" rows="5" required minlength="5" placeholder="اكتب تفاصيل رسالتك..."></textarea>
+                </div>
+                <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off">
+                <div class="col-12 d-flex align-items-center justify-content-between gap-2">
+                  <small class="help-text m-0">بإرسالك الرسالة أنت توافق على <a href="#" data-page="privacy">سياسة الخصوصية</a>.</small>
+                  <button class="btn btn-brand" type="submit"><i class="bi bi-send-fill me-1"></i> إرسال الرسالة</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Footer ============================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="brand mb-3" href="/">
+            <img src="/assets/img/logo.svg" alt="">
+            <span><span data-site-name>نينجا</span><small>NINJA</small></span>
+          </a>
+          <p class="fs-13 lh-lg2" data-about-text style="max-width:330px"></p>
+          <div class="social-links">
+            <a href="#" data-social="facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+            <a href="#" data-social="instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            <a href="#" data-social="tiktok" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-title">التطبيق</h6>
+          <ul class="footer-links">
+            <li><a href="/app.html">طلب توصيل</a></li>
+            <li><a href="/register.html?role=captain">انضم ككابتن</a></li>
+            <li><a href="/login.html">تسجيل الدخول</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-title">الشركة</h6>
+          <ul class="footer-links">
+            <li><a href="#" data-page="about">عن نينجا</a></li>
+            <li><a href="#" data-page="terms">الشروط والأحكام</a></li>
+            <li><a href="#" data-page="privacy">سياسة الخصوصية</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-title">خدمة العملاء</h6>
+          <ul class="footer-links">
+            <li><i class="bi bi-telephone me-1"></i> <a href="#" data-contact-phone>—</a></li>
+            <li><i class="bi bi-envelope me-1"></i> <a href="#" data-contact-email>—</a></li>
+            <li><i class="bi bi-geo-alt me-1"></i> <span data-contact-address class="text-muted-2">—</span></li>
+            <li><i class="bi bi-clock me-1"></i> <span data-contact-hours class="text-muted-2">—</span></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 mt-3">
+            <span class="chip brand"><i class="bi bi-shield-check"></i> دفع آمن</span>
+            <span class="chip accent"><i class="bi bi-lightning-charge"></i> توصيل سريع</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span data-year></span> <span data-site-name>نينجا</span> — جميع الحقوق محفوظة.</span>
+        <span>صُنع بحب لخدمة أهل <span data-default-city>برمبال القديمة والرياض</span> 🛵</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="pageModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" data-page-title>—</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body lh-lg2" data-page-body style="white-space:pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/landing.js"></script>
+</body>
+</html>

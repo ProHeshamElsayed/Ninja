@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E7C66">
+  <title>تسجيل الدخول — نينجا</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-visual">
+      <a class="brand mb-5" href="/" style="color:#fff">
+        <img src="/assets/img/logo.svg" alt="" style="background:#fff1">
+        <span><span data-site-name>نينجا</span><small style="color:#ffffff8c">NINJA</small></span>
+      </a>
+      <span class="auth-badge mb-3"><i class="bi bi-shield-check"></i> توصيل آمن وموثّق</span>
+      <h2>أهلًا بيك تاني 👋<br>رحلتك جاهزة في لحظة</h2>
+      <p>سجّل دخولك وتابع طلباتك، تواصل مع الكابتن، واستمتع بتوصيل سريع لباب بيتك في برمبال القديمة والرياض.</p>
+      <div class="d-flex flex-column gap-2 mt-4" style="max-width:320px">
+        <div class="d-flex align-items-center gap-2 text-white-50 fs-13"><i class="bi bi-check-circle-fill text-accent"></i> تتبع مباشر على الخريطة</div>
+        <div class="d-flex align-items-center gap-2 text-white-50 fs-13"><i class="bi bi-check-circle-fill text-accent"></i> دفع كاش أو تحويل</div>
+        <div class="d-flex align-items-center gap-2 text-white-50 fs-13"><i class="bi bi-check-circle-fill text-accent"></i> دعم 24 ساعة طوال الأسبوع</div>
+      </div>
+      <img src="/assets/img/auth.svg" class="visual-img" alt="">
+    </div>
+
+    <div class="auth-form-wrap position-relative">
+      <a href="/" class="back-home text-muted-2"><i class="bi bi-arrow-right me-1"></i> الرئيسية</a>
+      <button class="theme-toggle position-absolute" style="top:1.1rem;inset-inline-end:1.4rem" data-theme-toggle aria-label="الوضع الليلي"><i class="bi bi-moon-stars-fill"></i></button>
+      <div class="auth-form">
+        <div class="text-center mb-4">
+          <div class="stat-card mx-auto mb-3" style="width:64px;height:64px;display:grid;place-items:center;border-radius:18px">
+            <i class="bi bi-person-lock fs-3 text-brand"></i>
+          </div>
+          <h1 class="mb-1">تسجيل الدخول</h1>
+          <p class="mb-0 fs-13">ادخل برقم هاتفك وكلمة المرور</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label">رقم الهاتف</label>
+            <div class="input-icon">
+              <i class="bi bi-phone"></i>
+              <input class="form-control" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required autocomplete="tel">
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label class="form-label">كلمة المرور</label>
+              <a href="#" class="fs-13" data-forgot>نسيت كلمة المرور؟</a>
+            </div>
+            <div class="input-icon position-relative">
+              <i class="bi bi-lock"></i>
+              <input class="form-control" name="password" type="password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+              <button type="button" class="btn btn-sm position-absolute" style="top:50%;transform:translateY(-50%);inset-inline-end:.3rem" data-toggle-pass aria-label="إظهار كلمة المرور"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="remember" checked>
+            <label class="form-check-label fs-13" for="remember">حفظ تسجيل الدخول على هذا الجهاز</label>
+          </div>
+          <button class="btn btn-brand w-100 btn-lg" type="submit"><i class="bi bi-box-arrow-in-left me-1"></i> دخول</button>
+        </form>
+
+        <div class="text-center my-3 fs-13 text-muted-2">أو</div>
+        <div class="text-center">
+          <span class="fs-13">معندكش حساب؟</span>
+          <a href="/register.html" class="fw-bold">سجّل الآن</a>
+        </div>
+
+        <div class="mt-3 text-center">
+          <button class="btn btn-ghost btn-sm" type="button" data-demo-toggle><i class="bi bi-key me-1"></i> حسابات تجريبية</button>
+          <div class="pay-details text-start d-none" data-demo-box>
+            <div class="kv"><span>مدير المنصة</span><span>01000000000 / admin123</span></div>
+            <div class="kv"><span>كابتن</span><span>01011111111 / captain123</span></div>
+            <div class="kv"><span>عميل</span><span>01033333333 / customer123</span></div>
+            <small class="text-muted-2 d-block mt-2">اضغط على أي حساب لملء البيانات تلقائيًا.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "delevary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "نينجا — تطبيق توصيل ذكي (ويب + PWA) للعميل والكابتن ولوحة تحكم كاملة",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "seed:reset": "node src/seed.js --reset",
+    "test:e2e": "node scripts/e2e-admin.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "express": "^4.19.2",
+    "jquery": "^3.7.1",
+    "leaflet": "^1.9.4",
+    "multer": "^2.0.2",
+    "socket.io": "^4.7.5"
+  }
+}

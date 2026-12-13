@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E7C66">
+  <meta name="description" content="نينجا — لوحة التحكم الإدارية. إدارة الطلبات والكباتن والعملاء والأسعار والمحتوى والتقارير.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة التحكم — نينجا</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <div class="app-shell admin-shell">
+    <!-- ============================ Sidebar ============================ -->
+    <aside class="app-sidebar admin-sidebar">
+      <a class="brand" href="/">
+        <img src="/assets/img/logo.svg" alt="">
+        <span><span data-site-name>نينجا</span><small>ADMIN PANEL</small></span>
+      </a>
+      <nav class="app-nav">
+        <div class="admin-nav-label">الرئيسية</div>
+        <a class="nav-item" href="#/dashboard" data-nav="#/dashboard"><i class="bi bi-speedometer2"></i> نظرة عامة</a>
+        <a class="nav-item" href="#/orders" data-nav="#/orders"><i class="bi bi-receipt-cutoff"></i> الطلبات <span class="badge badge-soft danger d-none" data-pending-orders></span></a>
+        <a class="nav-item" href="#/captains" data-nav="#/captains"><i class="bi bi-person-badge-fill"></i> الكباتن</a>
+        <a class="nav-item" href="#/customers" data-nav="#/customers"><i class="bi bi-people-fill"></i> العملاء</a>
+
+        <div class="admin-nav-label">الإدارة المالية</div>
+        <a class="nav-item" href="#/services" data-nav="#/services"><i class="bi bi-sliders2"></i> الخدمات والأسعار</a>
+        <a class="nav-item" href="#/settlements" data-nav="#/settlements"><i class="bi bi-cash-coin"></i> التسويات المالية</a>
+        <a class="nav-item" href="#/reports" data-nav="#/reports"><i class="bi bi-graph-up-arrow"></i> التقارير</a>
+        <a class="nav-item" href="#/reviews" data-nav="#/reviews"><i class="bi bi-star-fill"></i> التقييمات</a>
+
+        <div class="admin-nav-label">التواصل</div>
+        <a class="nav-item" href="#/messages" data-nav="#/messages"><i class="bi bi-chat-dots-fill"></i> الرسائل <span class="badge badge-soft danger d-none" data-new-messages></span></a>
+        <a class="nav-item" href="#/notifications" data-nav="#/notifications"><i class="bi bi-bell-fill"></i> الإشعارات</a>
+
+        <div class="admin-nav-label">المحتوى</div>
+        <a class="nav-item" href="#/banners" data-nav="#/banners"><i class="bi bi-images"></i> البنرات</a>
+        <a class="nav-item" href="#/popups" data-nav="#/popups"><i class="bi bi-window-stack"></i> النوافذ المنبثقة</a>
+        <a class="nav-item" href="#/faqs" data-nav="#/faqs"><i class="bi bi-patch-question-fill"></i> الأسئلة الشائعة</a>
+        <a class="nav-item" href="#/pages" data-nav="#/pages"><i class="bi bi-file-earmark-text-fill"></i> الصفحات</a>
+
+        <div class="admin-nav-label">الإعدادات</div>
+        <a class="nav-item" href="#/appearance" data-nav="#/appearance"><i class="bi bi-palette-fill"></i> المظهر والألوان</a>
+        <a class="nav-item" href="#/payments" data-nav="#/payments"><i class="bi bi-credit-card-2-front-fill"></i> طرق الدفع</a>
+        <a class="nav-item" href="#/quran" data-nav="#/quran"><i class="bi bi-book-half"></i> الآية القرآنية</a>
+        <a class="nav-item" href="#/settings" data-nav="#/settings"><i class="bi bi-gear-fill"></i> إعدادات الموقع</a>
+        <a class="nav-item" href="#/security" data-nav="#/security"><i class="bi bi-shield-lock-fill"></i> الأمان والسجل</a>
+        <a class="nav-item" href="#/backup" data-nav="#/backup"><i class="bi bi-cloud-arrow-down-fill"></i> النسخ الاحتياطي</a>
+        <a class="nav-item" href="#/update" data-nav="#/update"><i class="bi bi-arrow-repeat"></i> فرض التحديث</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="avatar admin" data-user-avatar>؟</span>
+          <div class="min-w-0"><div class="fw-bold fs-13 line-clamp-1 text-white" data-user-name>—</div><div class="tiny" style="color:rgba(255,255,255,.45)">مدير النظام</div></div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm flex-grow-1" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.1)" data-theme-toggle><i class="bi bi-moon-stars-fill"></i> الوضع</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.1)" data-logout aria-label="خروج"><i class="bi bi-box-arrow-left"></i></button>
+        </div>
+        <a class="d-block text-center tiny mt-3 text-decoration-none" href="/" target="_blank" style="color:rgba(255,255,255,.45)">الموقع الرئيسي <i class="bi bi-box-arrow-up-left"></i></a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <div class="app-main">
+      <header class="app-topbar admin-topbar">
+        <button class="btn btn-ghost btn-sm sidebar-toggle" data-shell-toggle aria-label="القائمة"><i class="bi bi-list fs-5"></i></button>
+        <div class="min-w-0">
+          <h1 class="page-title line-clamp-1" id="pageTitle">نظرة عامة</h1>
+          <p class="page-sub line-clamp-1" id="pageSub">ملخص أداء المنصة</p>
+        </div>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <span class="chip success d-none d-md-inline-flex"><span class="dot"></span> النظام يعمل</span>
+          <a href="#/orders?status=pending" class="btn btn-ghost btn-sm notif-bell" aria-label="طلبات بانتظار كابتن">
+            <i class="bi bi-hourglass-split fs-5"></i><span class="dot-badge" data-pending-orders-badge hidden>0</span>
+          </a>
+          <button class="btn btn-ghost btn-sm" data-theme-toggle aria-label="تبديل الوضع"><i class="bi bi-moon-stars-fill"></i></button>
+          <div class="dropdown">
+            <button class="user-chip" data-bs-toggle="dropdown"><span data-top-avatar>؟</span>
+              <span class="d-none d-sm-block text-start"><span class="nm d-block" data-top-name>—</span><span class="rl">مدير</span></span>
+              <i class="bi bi-chevron-down tiny"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><a class="dropdown-item" href="/admin.html" target="_blank"><i class="bi bi-box-arrow-up-left me-2"></i> فتح نسخة جديدة</a></li>
+              <li><a class="dropdown-item" href="/" target="_blank"><i class="bi bi-globe2 me-2"></i> الموقع الرئيسي</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger" data-logout><i class="bi bi-box-arrow-left me-2"></i> تسجيل الخروج</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="app-content-inner" id="view"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="admin-drawer" id="adminDrawer">
+    <div class="backdrop" data-drawer-close></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h5 class="mb-0" id="drawerTitle">التفاصيل</h5>
+        <button class="btn btn-ghost btn-sm" data-drawer-close aria-label="إغلاق"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

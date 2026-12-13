@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E7C66">
+  <meta name="robots" content="noindex">
+  <title>معلومات — نينجا</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dlv_theme');
+        if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="min-vh-100 d-flex flex-column">
+    <header class="container py-4 d-flex align-items-center justify-content-between">
+      <a class="brand" href="/">
+        <img src="/assets/img/logo.svg" alt="نينجا">
+        <span><span data-site-name>نينجا</span><small>NINJA</small></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="تبديل الوضع الليلي">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="/app.html#/profile"><i class="bi bi-arrow-right me-1"></i> رجوع للتطبيق</a>
+      </div>
+    </header>
+
+    <div class="container flex-grow-1 py-3 py-md-4" style="max-width:860px">
+      <div id="pageShell">
+        <div class="card-soft p-4 text-center">
+          <div class="spinner-border text-brand mb-3" role="status"></div>
+          <p class="text-muted-2 mb-0">جاري تحميل الصفحة…</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="container py-4 text-center tiny text-muted-2">
+      <span data-site-name>نينجا</span> — توصيل سريع برمبال القديمة والرياض • <span data-year>2026</span>
+    </footer>
+  </main>
+
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function renderPage(page) {
+        document.title = (page.title || 'معلومات') + ' — نينجا';
+        var shell = document.getElementById('pageShell');
+        shell.innerHTML =
+          '<nav class="tiny text-muted-2 mb-2" aria-label="breadcrumb"><a href="/">الرئيسية</a> <i class="bi bi-chevron-left mx-1"></i> ' +
+          esc(page.title || '') + '</nav>' +
+          '<article class="card-soft p-4 p-md-5 page-enter">' +
+          '<h1 class="h4 mb-3"><i class="bi bi-file-earmark-text text-brand me-2"></i>' + esc(page.title || '') + '</h1>' +
+          '<div class="fs-15" style="white-space:pre-wrap;line-height:2;color:var(--text)">' + esc(page.body || 'لا يوجد محتوى بعد.') + '</div>' +
+          (page.updated_at ? '<div class="help-text mt-4"><i class="bi bi-clock-history"></i> آخر تحديث: ' + esc(DLV.date(page.updated_at, false)) + '</div>' : '') +
+          '</article>';
+      }
+      function renderError(message, notFound) {
+        var shell = document.getElementById('pageShell');
+        shell.innerHTML =
+          '<div class="card-soft p-4 p-md-5 text-center">' +
+          '<div class="empty-ico mb-3 mx-auto" style="width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--brand-light);color:var(--brand)">' +
+          '<i class="bi bi-' + (notFound ? 'file-earmark-x' : 'wifi-off') + ' fs-3"></i></div>' +
+          '<h1 class="h5 mb-2">' + (notFound ? 'الصفحة غير موجودة' : 'تعذر تحميل الصفحة') + '</h1>' +
+          '<p class="text-muted-2 mb-4">' + esc(message) + '</p>' +
+          '<div class="d-flex flex-wrap gap-2 justify-content-center">' +
+          '<a class="btn btn-brand" href="/"><i class="bi bi-house-door-fill me-1"></i> الرئيسية</a>' +
+          '<a class="btn btn-ghost" href="/app.html#/new"><i class="bi bi-scooter me-1"></i> اطلب توصيل</a>' +
+          '</div></div>';
+      }
+      DLV.ready(function () {
+        DLV.registerSW();
+        DLV.initTheme();
+        var y = document.querySelector('[data-year]');
+        if (y) y.textContent = new Date().getFullYear();
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            DLV.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+          });
+        });
+        if (DLV.loadMeta) {
+          DLV.loadMeta().then(function () {
+            document.querySelectorAll('[data-site-name]').forEach(function (el) {
+              el.textContent = DLV.settings.site_name || 'نينجا';
+            });
+          }).catch(function () {});
+        }
+        var key = new URLSearchParams(location.search).get('key');
+        if (!key) return renderError('لم يتم تحديد الصفحة المطلوبة.', true);
+        DLV.get('/api/pages/' + encodeURIComponent(key))
+          .then(function (res) {
+            if (!res || !res.page) throw new Error('الصفحة غير موجودة');
+            renderPage(res.page);
+          })
+          .catch(function (err) {
+            var notFound = err && (err.status === 404 || /غير موجود/.test(err.message || ''));
+            renderError(notFound ? 'هذه الصفحة غير متاحة أو تم إخفاؤها.' : (err.message || 'حاول مرة أخرى لاحقًا.'), notFound);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
